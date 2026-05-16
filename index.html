@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>
+    AVATONE FITNESS
+  </title>
+
+  <link
+  rel="stylesheet"
+  href="style.css">
+
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+
+  <section
+  class="login-screen"
+  id="loginScreen">
+
+    <h1>
+      AVATONE FITNESS
+    </h1>
+
+    <input
+    type="text"
+    id="username"
+    placeholder="Dein Name">
+
+    <button
+    type="button"
+    onclick="login()">
+
+      Starten
+
+    </button>
+
+  </section>
+
+  <!-- WEBSITE -->
+
+  <div id="website">
+
+    <!-- HEADER -->
+
+    <header>
+
+      <h1>
+        AVATONE FITNESS
+      </h1>
+
+      <nav>
+
+        <a href="#home">
+          Home
+        </a>
+
+        <a href="#training">
+          Training
+        </a>
+
+        <a
+        href="#"
+        class="logout"
+        onclick="logout()">
+
+          Logout
+
+        </a>
+
+      </nav>
+
+    </header>
+
+    <!-- STARTSEITE -->
+
+    <section
+    class="start"
+    id="home">
+
+      <img
+      id="profilePreview"
+      src="images/skinny.png">
+
+      <input
+      type="file"
+      id="profileInput"
+      onchange="changeProfile(event)">
+
+      <h2>
+
+        Willkommen
+        <span id="playerName"></span>
+
+      </h2>
+
+      <p>
+
+        Erstelle dein eigenes
+        Tages Training.
+
+      </p>
+
+      <div class="stats">
+
+        <input
+        type="number"
+        id="weightInput"
+        placeholder="Gewicht">
+
+        <button onclick="saveWeight()">
+
+          Gewicht speichern
+
+        </button>
+
+      </div>
+
+      <div id="weightText">
+
+      </div>
+
+      <a href="#training">
+
+        <button>
+          Zum Training
+        </button>
+
+      </a>
+
+    </section>
+
+    <!-- TRAINING -->
+
+    <section
+    class="hero"
+    id="training">
+
+      <a
+      href="#home"
+      class="back">
+
+        ← Zurück
+
+      </a>
+
+      <!-- AVATAR -->
+
+      <div id="character">
+
+        <div id="hairStyle"></div>
+
+        <div id="head"></div>
+
+        <div id="body"></div>
+
+        <div class="arm left-arm"></div>
+
+        <div class="arm right-arm"></div>
+
+      </div>
+
+      <!-- AVATAR EDITOR -->
+
+      <div class="avatar-editor">
+
+        <h3>
+          Avatar Editor
+        </h3>
+
+        <label>
+          Haare
+        </label>
+
+        <select id="hair">
+
+          <option value="short">
+            Kurz
+          </option>
+
+          <option value="long">
+            Lang
+          </option>
+
+        </select>
+
+        <label>
+          Shirt Farbe
+        </label>
+
+        <input
+        type="color"
+        id="shirtColor"
+        value="#ff0000">
+
+        <label>
+          Hautfarbe
+        </label>
+
+        <input
+        type="color"
+        id="skinColor"
+        value="#f1c27d">
+
+        <button onclick="saveAvatar()">
+
+          Avatar speichern
+
+        </button>
+
+      </div>
+
+      <!-- MUSIC -->
+
+      <div class="music-box">
+
+        <h3>
+          Workout Music
+        </h3>
+
+        <audio controls>
+
+          <source
+          src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+          type="audio/mpeg">
+
+        </audio>
+
+      </div>
+
+      <!-- STREAK -->
+
+      <div class="streak">
+
+        🔥 Streak:
+        <span id="streak">
+          0
+        </span>
+        Tage
+
+      </div>
+
+      <!-- HISTORY -->
+
+      <div class="history">
+
+        <h3>
+          Trainings Historie
+        </h3>
+
+        <div id="historyList">
+
+        </div>
+
+      </div>
+
+      <!-- DASHBOARD -->
+
+      <div class="dashboard">
+
+        <div class="card">
+
+          <h3>
+            Übungen
+          </h3>
+
+          <p id="taskCount">
+            0
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>
+            Erledigt
+          </h3>
+
+          <p id="doneCount">
+            0
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>
+            Level
+          </h3>
+
+          <p id="dashboardLevel">
+            1
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- LEVEL -->
+
+      <div class="progress-box">
+
+        <div class="progress-text">
+
+          Level:
+          <span id="level">
+            1
+          </span>
+
+          • XP:
+          <span id="xp">
+            0
+          </span>
+
+        </div>
+
+        <div class="progress-bar">
+
+          <div
+          class="progress"
+          id="progress">
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- TASK INPUT -->
+
+      <div class="add-task">
+
+        <input
+        type="text"
+        id="taskInput"
+        placeholder="z.B. 20 Liegestütze">
+
+        <button onclick="addTask()">
+
+          Hinzufügen
+
+        </button>
+
+      </div>
+
+      <!-- TASKS -->
+
+      <div
+      class="tasks"
+      id="tasks">
+
+      </div>
+
+      <button
+      class="new-day"
+      onclick="addDay()">
+
+        + Neuer Trainingstag
+
+      </button>
+
+    </section>
+
+  </div>
+
+  <!-- ACHIEVEMENT -->
+
+  <div id="achievement">
+
+    🏆 Achievement freigeschaltet!
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
